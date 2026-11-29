@@ -5,7 +5,8 @@ import path from "node:path"
 import { after, before, test } from "node:test"
 
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
-import { getContributions } from "../../data/contributions.ts"
+import { contributionDataFromFeed, getContributionsCopy } from "../../data/contributions.ts"
+import snapshot from "../../data/contributions.snapshot.json" with { type: "json" }
 
 const root = process.cwd()
 let origin
@@ -95,7 +96,7 @@ before(
       [nextBin, "dev", "--hostname", "127.0.0.1", "--port", `${port}`],
       {
         cwd: root,
-        env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" },
+        env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1", CONTRIBUTIONS_FEED_OFFLINE: "1" },
         stdio: ["ignore", "pipe", "pipe"]
       }
     )
@@ -291,15 +292,8 @@ test("merged upstream PRs have matching localized REST and MCP evidence", async 
   try {
     const { resources } = await client.listResources()
     for (const locale of ["en-US", "pt-BR", "es-ES"]) {
-      const entries = getContributions(locale)
-      const topics = entries.map(({ repository }) => repository)
-      const query = new URLSearchParams({ locale })
-      for (const topic of topics) query.append("topics", topic)
-      const rest = await fetch(`${origin}/api/v1/evidence?${query}`)
-      assert.equal(rest.status, 200)
-      const result = await client.callTool({ name: "find_evidence", arguments: { topics, locale } })
-      const evidence = await rest.json()
-      assert.deepEqual(result.structuredContent, evidence)
+      const { entries } = contributionDataFromFeed(locale, snapshot)
+      const { severityLabel } = getContributionsCopy(locale)
       const canonical = `https://www.cleisson.com/${locale}/contributions`
       const uri = `${canonical}.md`
       assert.ok(resources.some((resource) => resource.uri === uri))
@@ -307,15 +301,41 @@ test("merged upstream PRs have matching localized REST and MCP evidence", async 
       const markdown = await fetch(`${origin}/${locale}/contributions.md`)
       assert.equal(markdown.status, 200)
       assert.equal(resource.contents[0].text, await markdown.text())
-      for (const entry of entries) {
-        const topic = evidence.topics.find((item) => item.topic === entry.repository)
-        const match = topic.evidence.find((item) => item.artifactUrls.includes(entry.url))
-        assert.equal(match?.evidenceType, "inspectable_public_artifact", entry.repository)
-        assert.equal(match.matchStatus, "direct")
-        assert.equal(match.claim, entry.title)
-        assert.ok(match.context.includes(`${entry.repository}#${entry.number}`))
-        assert.equal(match.sourceUrl, canonical)
-        assert.equal(match.sourceMarkdownUrl, uri)
+      // Search by PR ID so additional fixes in the same repository cannot displace this one.
+      for (let offset = 0; offset < entries.length; offset += 10) {
+        const batch = entries.slice(offset, offset + 10)
+        const topics = batch.map((entry) => entry.id)
+        const query = new URLSearchParams({ locale })
+        for (const topic of topics) query.append("topics", topic)
+        const rest = await fetch(`${origin}/api/v1/evidence?${query}`)
+        assert.equal(rest.status, 200)
+        const result = await client.callTool({
+          name: "find_evidence",
+          arguments: { topics, locale }
+        })
+        const evidence = await rest.json()
+        assert.deepEqual(result.structuredContent, evidence)
+        for (const entry of batch) {
+          const topic = evidence.topics.find((item) => item.topic === entry.id)
+          const match = topic.evidence.find((item) => item.artifactUrls.includes(entry.url))
+          assert.equal(match?.evidenceType, "inspectable_public_artifact", entry.id)
+          assert.equal(match.matchStatus, "direct")
+          assert.equal(match.claim, entry.title)
+          assert.ok(match.context.includes(entry.id))
+          assert.equal(match.sourceUrl, canonical)
+          assert.equal(match.sourceMarkdownUrl, uri)
+          assert.deepEqual(match.artifactUrls, [
+            entry.url,
+            ...entry.tickets.map((ticket) => ticket.url)
+          ])
+          for (const ticket of entry.tickets) {
+            assert.ok(
+              match.context.includes(
+                `Trac #${ticket.number} (${severityLabel}: ${ticket.severity})`
+              )
+            )
+          }
+        }
       }
     }
   } finally {

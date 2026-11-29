@@ -347,13 +347,13 @@
           "claim": { "type": "string", "description": "Public claim or artifact label." },
           "context": {
             "type": "string",
-            "description": "Public context needed to interpret the claim."
+            "description": "Public context needed to interpret the claim. Django contributions include the severity recorded on each linked Trac ticket."
           },
           "sourceUrl": { "$ref": "#/components/schemas/SourceUrl" },
           "sourceMarkdownUrl": { "$ref": "#/components/schemas/SourceMarkdownUrl" },
           "artifactUrls": {
             "type": "array",
-            "description": "Inspectable public artifact links supporting the item, such as an upstream pull request, when available.",
+            "description": "Inspectable public artifact links supporting the item, such as an upstream pull request and its Django Trac tickets, when available.",
             "items": { "type": "string", "format": "uri" }
           }
         }

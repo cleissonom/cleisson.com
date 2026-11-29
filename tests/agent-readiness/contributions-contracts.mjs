@@ -2,16 +2,31 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 
 import {
-  STARS_CHECKED_AT,
+  contributionDataFromFeed,
   formatPullRequestCount,
   formatStars,
-  getContributionGroups,
-  getContributions,
   getContributionsCopy
 } from "../../data/contributions.ts"
+import snapshot from "../../data/contributions.snapshot.json" with { type: "json" }
 import { formatContentDate } from "../../lib/display-date.ts"
 
 export function registerContributionContracts({ fetchText, mainHtml }) {
+  test("Django ticket sources accompany merged contribution evidence", async () => {
+    const { body } = await fetchText("/en-US/contributions.md")
+    const { entries } = contributionDataFromFeed("en-US", snapshot)
+    for (const entry of entries) {
+      const row = body.split("\n").find((line) => line.includes(`](${entry.url})`))
+      assert.ok(row, entry.url)
+      assert.equal(
+        row.includes(getContributionsCopy("en-US").severityLabel),
+        entry.tickets.length > 0
+      )
+      for (const ticket of entry.tickets) {
+        assert.ok(row.includes(`[Trac #${ticket.number}](${ticket.url}) (${ticket.severity})`))
+      }
+    }
+  })
+
   for (const locale of ["en-US", "pt-BR", "es-ES"]) {
     test(`upstream contributions have equivalent, discoverable public sources in ${locale}`, async () => {
       const path = `/${locale}/contributions`
@@ -27,7 +42,7 @@ export function registerContributionContracts({ fetchText, mainHtml }) {
       assert.ok(html.body.includes(`rel="canonical" href="${canonical}"`))
       assert.ok(html.body.includes(`type="text/markdown" href="${canonical}.md"`))
       const page = mainHtml(html.body)
-      const entries = getContributions(locale)
+      const { entries, groups, starsCheckedAt } = contributionDataFromFeed(locale, snapshot)
       const collection = [
         ...page.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)
       ]
@@ -42,28 +57,35 @@ export function registerContributionContracts({ fetchText, mainHtml }) {
       const copy = getContributionsCopy(locale)
       assert.ok(explicit.body.startsWith(`# ${copy.title}\n`))
       assert.ok(explicit.body.includes(copy.lead))
+      const inlineText = explicit.body.replace(/\\(.)/g, "$1")
       for (const contribution of entries) {
         assert.ok(page.includes(`href="${contribution.url}"`))
         assert.ok(explicit.body.includes(`](${contribution.url})`))
-        assert.ok(explicit.body.includes(contribution.project))
-        assert.ok(explicit.body.includes(contribution.organization))
+        assert.ok(inlineText.includes(contribution.project))
+        assert.ok(inlineText.includes(contribution.organization))
         const date = formatContentDate(contribution.mergedAt, locale, {
           day: "numeric",
           month: "short",
           year: "numeric"
         })
         assert.ok(explicit.body.includes(`${copy.mergedLabel} ${date}`))
-        assert.ok(explicit.body.includes(contribution.title))
+        assert.ok(inlineText.includes(contribution.title.replace(/\s+/g, " ")))
         assert.ok(explicit.body.includes(`#${contribution.number}`))
+        for (const ticket of contribution.tickets) {
+          assert.ok(page.includes(`href="${ticket.url}"`) && page.includes(ticket.severity))
+          assert.ok(
+            explicit.body.includes(`[Trac #${ticket.number}](${ticket.url}) (${ticket.severity})`)
+          )
+        }
       }
-      for (const group of getContributionGroups(locale)) {
+      for (const group of groups) {
         const stars = formatStars(group.stars, locale)
         const count = formatPullRequestCount(group.contributions.length, locale)
         assert.ok(page.includes(`href="${group.url}"`) && explicit.body.includes(`](${group.url})`))
         assert.ok(page.includes(stars) && explicit.body.includes(stars), stars)
         assert.ok(page.includes(count) && explicit.body.includes(count), count)
       }
-      const checked = `${copy.starsCheckedLabel} ${formatContentDate(STARS_CHECKED_AT, locale, {
+      const checked = `${copy.starsCheckedLabel} ${formatContentDate(starsCheckedAt, locale, {
         day: "numeric",
         month: "short",
         year: "numeric"

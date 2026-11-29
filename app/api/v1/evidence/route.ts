@@ -14,7 +14,7 @@ import { createRequestRateLimiter } from "@/lib/request-rate-limit"
 const rateLimit = createRequestRateLimiter(60, 60_000)
 
 export function GET(request: Request): Promise<Response> {
-  return safeApiResponse(request, () => {
+  return safeApiResponse(request, async () => {
     const retryAfter = rateLimit(request)
     if (retryAfter !== null)
       return apiProblem(
@@ -33,7 +33,7 @@ export function GET(request: Request): Promise<Response> {
     if (!locale.ok) return locale.response
     const limit = parseLimit(request)
     if (!limit.ok) return limit.response
-    return apiNoStoreJson(findProfessionalEvidence(topics.value, locale.value, limit.value))
+    return apiNoStoreJson(await findProfessionalEvidence(topics.value, locale.value, limit.value))
   })
 }
 

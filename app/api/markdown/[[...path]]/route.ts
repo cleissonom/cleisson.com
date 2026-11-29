@@ -17,7 +17,7 @@ function responseHeaders(): Headers {
 
 async function markdownResponse(context: RouteContext, includeBody: boolean): Promise<Response> {
   const { path = [] } = await context.params
-  const content = getAgentContent(path)
+  const content = await getAgentContent(path)
 
   return new Response(includeBody ? content.body : null, {
     status: content.status,
