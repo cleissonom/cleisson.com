@@ -1,10 +1,9 @@
 import "server-only"
 
 import {
-  STARS_CHECKED_AT,
   formatPullRequestCount,
   formatStars,
-  getContributionGroups,
+  getContributionData,
   getContributionsCopy,
   type Contribution
 } from "@/data/contributions"
@@ -29,6 +28,7 @@ import {
   REST_EXAMPLES
 } from "@/lib/api-docs"
 import { DEFAULT_LOCALE, isLocale, resumePdfPath, type Locale } from "@/lib/i18n"
+import { markdownText } from "@/lib/markdown-text"
 import { isProjectDetailAvailable } from "@/lib/project-state"
 import {
   MCP_ENDPOINT_URL,
@@ -169,28 +169,34 @@ const contributionDateOptions = { day: "numeric", month: "short", year: "numeric
 function contributionLine(entry: Contribution, locale: Locale): string {
   const copy = getContributionsCopy(locale)
   const mergedDate = formatContentDate(entry.mergedAt, locale, contributionDateOptions)
-  return `${entry.title} — ${copy.mergedLabel} ${mergedDate} · [${copy.pullRequestLabel} #${entry.number}](${entry.url})`
+  const pr = `[${copy.pullRequestLabel} #${entry.number}](${entry.url})`
+  const line = `${markdownText(entry.title)} — ${copy.mergedLabel} ${mergedDate} · ${pr}`
+  const tickets = entry.tickets.map(
+    (ticket) => `[Trac #${ticket.number}](${ticket.url}) (${markdownText(ticket.severity)})`
+  )
+  return tickets.length ? `${line} · ${copy.severityLabel}: ${tickets.join(", ")}` : line
 }
 
-function contributionsMarkdown(locale: Locale): string {
+async function contributionsMarkdown(locale: Locale): Promise<string> {
   const copy = getContributionsCopy(locale)
-  const groups = getContributionGroups(locale).map((group) =>
+  const { groups, starsCheckedAt } = await getContributionData(locale)
+  const sections = groups.map((group) =>
     document(
-      `## ${group.project}`,
+      `## ${markdownText(group.project)}`,
       [
-        group.organization,
-        `[${group.repository}](${group.url})`,
+        markdownText(group.organization),
+        `[${markdownText(group.repository)}](${group.url})`,
         formatStars(group.stars, locale),
         formatPullRequestCount(group.contributions.length, locale)
       ].join(" · "),
       bulletList(group.contributions.map((entry) => contributionLine(entry, locale)))
     ).trim()
   )
-  const starsChecked = formatContentDate(STARS_CHECKED_AT, locale, contributionDateOptions)
+  const starsChecked = formatContentDate(starsCheckedAt, locale, contributionDateOptions)
   return document(
     `# ${copy.title}`,
     `> ${copy.lead}`,
-    ...groups,
+    ...sections,
     `${copy.starsCheckedLabel} ${starsChecked}.`
   )
 }
@@ -374,7 +380,7 @@ function notFoundMarkdown(locale: Locale): AgentContent {
   }
 }
 
-function staticMarkdown(locale: Locale, page?: string): string | null {
+async function pageMarkdown(locale: Locale, page?: string): Promise<string | null> {
   if (!page) return homeMarkdown(locale)
   if (page === "about") return aboutMarkdown(locale)
   if (page === "contact" || page === "privacy") return trustPageMarkdown(locale, page)
@@ -388,7 +394,7 @@ function staticMarkdown(locale: Locale, page?: string): string | null {
   return null
 }
 
-export function getAgentContent(segments: string[]): AgentContent {
+export async function getAgentContent(segments: string[]): Promise<AgentContent> {
   const [localeValue, page, slug, ...rest] = segments
   const locale = isLocale(localeValue) ? localeValue : DEFAULT_LOCALE
   if (!isLocale(localeValue) || rest.length > 0) return notFoundMarkdown(locale)
@@ -401,7 +407,7 @@ export function getAgentContent(segments: string[]): AgentContent {
         : page === "games"
           ? gameMarkdown(locale, slug)
           : null
-    : staticMarkdown(locale, page)
+    : await pageMarkdown(locale, page)
 
   return body ? { body, status: 200 } : notFoundMarkdown(locale)
 }

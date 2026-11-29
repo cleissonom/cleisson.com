@@ -11,14 +11,21 @@
 
 .summary {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
-    "mark identity chevron"
-    "mark stats chevron";
+    "identity chevron"
+    "stats chevron";
   align-items: center;
   gap: var(--space-2) var(--space-4);
   padding-block: var(--space-6);
   cursor: pointer;
+}
+
+.summary:has(.mark) {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "mark identity chevron"
+    "mark stats chevron";
 }
 
 .summary::-webkit-details-marker {
@@ -146,10 +153,15 @@
 
 @media (min-width: 42rem) {
   .summary {
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
-    grid-template-areas: "mark identity stats chevron";
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "identity stats chevron";
     column-gap: var(--space-6);
     padding-inline: var(--space-2);
+  }
+
+  .summary:has(.mark) {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "mark identity stats chevron";
   }
 
   .stats {
@@ -159,6 +171,10 @@
   }
 
   .content {
+    padding-inline: var(--space-2);
+  }
+
+  .summary:has(.mark) + .content {
     padding-inline: calc(var(--space-2) + 5.75rem + var(--space-6)) var(--space-2);
   }
 }

@@ -112,7 +112,7 @@ function registerEvidenceTool(server: McpServer) {
     {
       title: "Find professional evidence",
       description:
-        "Find source-linked public portfolio evidence, including merged upstream pull requests, for one concise requirement per topic. Returns direct, adjacent, or no public evidence without generating a candidate score.",
+        "Find source-linked public portfolio evidence, including merged upstream pull requests, for one concise requirement per topic. Django contributions include linked Trac ticket severities. Returns direct, adjacent, or no public evidence without generating a candidate score.",
       inputSchema: z
         .object({
           topics: z.array(topicSchema).min(1).max(10),
@@ -124,7 +124,7 @@ function registerEvidenceTool(server: McpServer) {
       annotations: readOnlyAnnotations
     },
     async ({ topics, locale, limitPerTopic }) =>
-      jsonResult(findProfessionalEvidence(topics, locale, limitPerTopic))
+      jsonResult(await findProfessionalEvidence(topics, locale, limitPerTopic))
   )
 }
 
@@ -201,7 +201,7 @@ function registerMarkdownResource(
         {
           uri: resourceUri.href,
           mimeType: "text/markdown",
-          text: getAgentContent(segments).body
+          text: (await getAgentContent(segments)).body
         }
       ]
     })

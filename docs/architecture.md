@@ -40,7 +40,9 @@ Pages and layouts render on the server. Locale/detail static parameters allow pr
 
 [`lib/content.ts`](../lib/content.ts) reads from the repository root and sorts entries. [`lib/content-source.ts`](../lib/content-source.ts) shares YAML-only parsing and blog validation with the PDF tools. [`next.config.mjs`](../next.config.mjs) includes `content/**/*.md` in server output tracing so deployed handlers can read it. Preserve that inclusion when organizing content.
 
-Upstream contributions live in [the localized contribution records](../data/contributions.ts). The contributions page, Markdown, REST evidence search and MCP use those records. Each entry has a short localized title, links to its upstream pull request and stores the merge timestamp reported by GitHub. The page groups entries by repository and shows a dated snapshot of each repository's GitHub stars; refresh `stars` and `STARS_CHECKED_AT` together, for example with `gh api repos/<owner>/<repo> --jq .stargazers_count`. Marks are shared per organization; a new organization needs one on the contributions page and in [the artwork sources](../public/contributions/SOURCES.md).
+The profile repository publishes [the upstream contributions feed](https://github.com/cleissonom/cleissonom/blob/main/contributions.json) daily. It records merged public PRs, GitHub star counts and the severity of each linked Django Trac ticket. The website reads the same feed for its HTML, Markdown, REST evidence search and MCP responses. New PRs and repositories appear after the hourly cache refresh without a website deployment. A failed refresh retains the last valid data. A cold start can use the [bundled snapshot](../data/contributions.snapshot.json).
+
+The [contributions module](../data/contributions.ts) keeps optional localized titles and display names. New entries use their upstream PR title and repository identity immediately. Organizations with a [local mark](../public/contributions/SOURCES.md) keep their artwork. Set `CONTRIBUTIONS_FEED_OFFLINE=1` to use the bundled snapshot for local verification.
 
 ## Authoring and published assets
 
@@ -83,7 +85,7 @@ The proxy also negotiates HTML versus Markdown and rewrites explicit `.md` URLs 
 | Search/discovery metadata | `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`; corresponding `app/` entry points plus [`lib/metadata.ts`](../lib/metadata.ts) and [`lib/schema.ts`](../lib/schema.ts)              |
 | Feeds                     | `/rss.xml`, `/atom.xml`, `/feed.json`; [`lib/feed.ts`](../lib/feed.ts) combines locales, handlers set shared caching                                                                        |
 
-REST and MCP expose public, source-linked evidence without credentials. Evidence searches memoize their immutable localized corpus, and REST has a bounded instance-local rate-limit backstop; provider-wide enforcement for REST is not established by this code. MCP adds host/origin validation, bounded bodies and a shared Redis-backed rate limiter in Vercel; it fails closed when the shared store is unavailable. Local development uses a bounded in-process backstop so contributors do not need deployment credentials. Public API docs and OpenAPI describe supported arguments and errors. Keep those documents at their published paths.
+REST and MCP expose public, source-linked evidence without credentials. Evidence searches combine the memoized local portfolio content with contributions from the current feed. REST has a bounded instance-local rate-limit backstop; provider-wide enforcement for REST is not established by this code. MCP adds host/origin validation, bounded bodies and a shared Redis-backed rate limiter in Vercel; it fails closed when the shared store is unavailable. Local development uses a bounded in-process backstop so contributors do not need deployment credentials. Public API docs and OpenAPI describe supported arguments and errors. Keep those documents at their published paths.
 
 ## Browser games
 

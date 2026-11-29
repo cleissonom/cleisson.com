@@ -1,111 +1,73 @@
 import type { Locale } from "@/lib/i18n"
-
-type Organization = "Amazon Web Services" | "Netflix Skunkworks" | "Django Software Foundation"
+import {
+  parseContributionFeed,
+  readContributionFeed,
+  type ContributionFeed
+} from "./contribution-feed.ts"
 
 type RepositoryDetails = {
   project: string
-  organization: Organization
-  stars: number
+  organization: string
 }
 
-// GitHub stargazer counts read on this date. Refresh both when adding a contribution.
-export const STARS_CHECKED_AT = "2026-11-26"
-
-const repositories = {
-  "django/django": {
-    project: "Django",
-    organization: "Django Software Foundation",
-    stars: 91916
-  },
+const repositoryNames: Record<string, RepositoryDetails | undefined> = {
+  "django/django": { project: "Django", organization: "Django Software Foundation" },
   "aws-powertools/powertools-lambda-python": {
     project: "Powertools for AWS Lambda (Python)",
-    organization: "Amazon Web Services",
-    stars: 3306
+    organization: "Amazon Web Services"
   },
-  "Netflix-Skunkworks/service-capacity-modeling": {
+  "netflix-skunkworks/service-capacity-modeling": {
     project: "Service Capacity Modeling",
-    organization: "Netflix Skunkworks",
-    stars: 96
+    organization: "Netflix Skunkworks"
   }
-} satisfies Record<string, RepositoryDetails>
+}
 
-type Repository = keyof typeof repositories
+// Optional editorial translations. Unlisted pull requests keep their upstream title in every locale.
+const titles: Record<string, Record<Locale, string> | undefined> = {
+  "django/django#22332": {
+    "en-US": "Preserve the order of sliced querysets in model formsets",
+    "pt-BR": "Preservar a ordem de querysets fatiados nos formsets de modelo",
+    "es-ES": "Conservar el orden de los querysets rebanados en los formsets de modelo"
+  },
+  "django/django#22333": {
+    "en-US": "Keep deferred foreign keys from breaking the admin changelist",
+    "pt-BR": "Evitar que chaves estrangeiras adiadas quebrem a listagem do admin",
+    "es-ES": "Evitar que las claves foráneas diferidas rompan el listado del admin"
+  },
+  "aws-powertools/powertools-lambda-python#8876": {
+    "en-US": "Keep cookie expiry times correct across time zones",
+    "pt-BR": "Corrigir a expiração de cookies entre fusos horários",
+    "es-ES": "Corregir la caducidad de las cookies entre husos horarios"
+  },
+  "netflix-skunkworks/service-capacity-modeling#373": {
+    "en-US": "Apply hardware filters to mean and percentile plans",
+    "pt-BR": "Respeitar os filtros de hardware nas médias e nos percentis",
+    "es-ES": "Aplicar los filtros de hardware a las medias y los percentiles"
+  },
+  "django/django#22322": {
+    "en-US": "Match the right closing tag in Django templates",
+    "pt-BR": "Reconhecer a tag de fechamento correta nos templates do Django",
+    "es-ES": "Reconocer la etiqueta de cierre correcta en las plantillas de Django"
+  }
+}
 
-export type Contribution = {
+export type Contribution = RepositoryDetails & {
   id: string
-  repository: Repository
-  project: string
-  organization: Organization
+  repository: string
   number: number
   mergedAt: string
   status: "merged"
   url: string
   title: string
+  tickets: { number: number; severity: string; url: string }[]
 }
 
 export type ContributionGroup = RepositoryDetails & {
-  repository: Repository
+  repository: string
   url: string
+  stars: number
   contributions: Contribution[]
 }
-
-type ContributionRecord = Pick<Contribution, "repository" | "number" | "mergedAt"> & {
-  titles: Record<Locale, string>
-}
-
-// Newest first. Keep each entry to a short title; the pull request has the details.
-const records: ContributionRecord[] = [
-  {
-    repository: "django/django",
-    number: 22332,
-    mergedAt: "2026-11-26T14:11:53Z",
-    titles: {
-      "en-US": "Preserve the order of sliced querysets in model formsets",
-      "pt-BR": "Preservar a ordem de querysets fatiados nos formsets de modelo",
-      "es-ES": "Conservar el orden de los querysets rebanados en los formsets de modelo"
-    }
-  },
-  {
-    repository: "django/django",
-    number: 22333,
-    mergedAt: "2026-11-26T10:41:24Z",
-    titles: {
-      "en-US": "Keep deferred foreign keys from breaking the admin changelist",
-      "pt-BR": "Evitar que chaves estrangeiras adiadas quebrem a listagem do admin",
-      "es-ES": "Evitar que las claves foráneas diferidas rompan el listado del admin"
-    }
-  },
-  {
-    repository: "aws-powertools/powertools-lambda-python",
-    number: 8876,
-    mergedAt: "2026-11-25T13:07:17Z",
-    titles: {
-      "en-US": "Keep cookie expiry times correct across time zones",
-      "pt-BR": "Corrigir a expiração de cookies entre fusos horários",
-      "es-ES": "Corregir la caducidad de las cookies entre husos horarios"
-    }
-  },
-  {
-    repository: "Netflix-Skunkworks/service-capacity-modeling",
-    number: 373,
-    mergedAt: "2026-11-24T05:20:39Z",
-    titles: {
-      "en-US": "Apply hardware filters to mean and percentile plans",
-      "pt-BR": "Respeitar os filtros de hardware nas médias e nos percentis",
-      "es-ES": "Aplicar los filtros de hardware a las medias y los percentiles"
-    }
-  },
-  {
-    repository: "django/django",
-    number: 22322,
-    mergedAt: "2026-11-23T14:43:19Z",
-    titles: {
-      "en-US": "Match the right closing tag in Django templates",
-      "pt-BR": "Reconhecer a tag de fechamento correta nos templates do Django",
-      "es-ES": "Reconocer la etiqueta de cierre correcta en las plantillas de Django"
-    }
-  }
-]
 
 const copy = {
   "en-US": {
@@ -115,6 +77,7 @@ const copy = {
     pullRequestLabel: "Pull request",
     pullRequestCount: { one: "merged pull request", other: "merged pull requests" },
     starsLabel: "GitHub stars",
+    severityLabel: "Severity",
     starsCheckedLabel: "Star counts as of"
   },
   "pt-BR": {
@@ -124,6 +87,7 @@ const copy = {
     pullRequestLabel: "Pull request",
     pullRequestCount: { one: "pull request integrado", other: "pull requests integrados" },
     starsLabel: "estrelas no GitHub",
+    severityLabel: "Gravidade",
     starsCheckedLabel: "Estrelas contadas em"
   },
   "es-ES": {
@@ -133,6 +97,7 @@ const copy = {
     pullRequestLabel: "Pull request",
     pullRequestCount: { one: "pull request integrado", other: "pull requests integrados" },
     starsLabel: "estrellas en GitHub",
+    severityLabel: "Gravedad",
     starsCheckedLabel: "Estrellas contadas el"
   }
 } satisfies Record<
@@ -144,37 +109,62 @@ const copy = {
     pullRequestLabel: string
     pullRequestCount: { one: string; other: string }
     starsLabel: string
+    severityLabel: string
     starsCheckedLabel: string
   }
 >
 
-export function getContributions(locale: Locale): Contribution[] {
-  return records.map(({ titles, ...record }) => ({
-    ...record,
-    id: `${record.repository}#${record.number}`,
-    project: repositories[record.repository].project,
-    organization: repositories[record.repository].organization,
-    title: titles[locale],
-    status: "merged",
-    url: `https://github.com/${record.repository}/pull/${record.number}`
-  }))
+function newestFirst(a: Contribution, b: Contribution) {
+  return Date.parse(b.mergedAt) - Date.parse(a.mergedAt) || a.id.localeCompare(b.id)
 }
 
-// Groups follow their newest contribution, because the records are newest first.
-export function getContributionGroups(locale: Locale): ContributionGroup[] {
-  const groups = new Map<Repository, ContributionGroup>()
-  for (const contribution of getContributions(locale)) {
-    const { repository } = contribution
-    const group = groups.get(repository) ?? {
-      ...repositories[repository],
-      repository,
-      url: `https://github.com/${repository}`,
-      contributions: []
-    }
-    group.contributions.push(contribution)
-    groups.set(repository, group)
+function localizeRepository(
+  locale: Locale,
+  repo: ContributionFeed["repositories"][number]
+): ContributionGroup {
+  const key = repo.name.toLowerCase()
+  const [organization, project] = repo.name.split("/")
+  const details = repositoryNames[key] ?? { project, organization }
+  const contributions: Contribution[] = repo.pullRequests.map((pr) => ({
+    ...details,
+    id: `${repo.name}#${pr.number}`,
+    repository: repo.name,
+    number: pr.number,
+    title: titles[`${key}#${pr.number}`]?.[locale] ?? pr.title,
+    mergedAt: pr.mergedAt,
+    status: "merged",
+    url: pr.url,
+    tickets: pr.tickets.map((ticket) => ({
+      ...ticket,
+      url: `https://code.djangoproject.com/ticket/${ticket.number}`
+    }))
+  }))
+  return {
+    ...details,
+    repository: repo.name,
+    stars: repo.stars,
+    url: `https://github.com/${repo.name}`,
+    contributions: contributions.sort(newestFirst)
   }
-  return [...groups.values()]
+}
+
+function localizeFeed(locale: Locale, feed: ContributionFeed) {
+  const groups = feed.repositories
+    .map((repo) => localizeRepository(locale, repo))
+    .sort((a, b) => newestFirst(a.contributions[0], b.contributions[0]))
+  return {
+    starsCheckedAt: feed.starsCheckedAt,
+    groups,
+    entries: groups.flatMap((group) => group.contributions).sort(newestFirst)
+  }
+}
+
+export function contributionDataFromFeed(locale: Locale, raw: unknown) {
+  return localizeFeed(locale, parseContributionFeed(raw))
+}
+
+export async function getContributionData(locale: Locale) {
+  return localizeFeed(locale, await readContributionFeed())
 }
 
 export function formatPullRequestCount(count: number, locale: Locale): string {

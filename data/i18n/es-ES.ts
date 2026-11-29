@@ -330,7 +330,7 @@ export const esESDictionary: LocaleDictionary = {
         {
           name: "find_evidence",
           description:
-            "Encuentra evidencia pública vinculada a fuentes para temas concisos sin generar una puntuación de candidato."
+            "Encuentra evidencia pública vinculada a fuentes para temas concisos sin generar una puntuación de candidato. Las contribuciones a Django incluyen la gravedad registrada en cada ticket enlazado en Trac."
         },
         {
           name: "get_project",

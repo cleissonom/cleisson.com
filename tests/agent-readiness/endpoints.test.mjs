@@ -141,7 +141,7 @@ before(
       [nextBin, "dev", "--hostname", "127.0.0.1", "--port", `${port}`],
       {
         cwd: root,
-        env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" },
+        env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1", CONTRIBUTIONS_FEED_OFFLINE: "1" },
         stdio: ["ignore", "pipe", "pipe"]
       }
     )

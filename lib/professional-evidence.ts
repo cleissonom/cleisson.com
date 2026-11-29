@@ -1,6 +1,6 @@
 import "server-only"
 
-import { getContributions, getContributionsCopy } from "@/data/contributions"
+import { getContributionData, getContributionsCopy } from "@/data/contributions"
 import { getDictionary } from "@/data/i18n"
 import type { Recommendation } from "@/data/i18n/types"
 import { labsInfrastructureUrl, labsOrganizationUrl, labsProjectCopy } from "@/data/labs-projects"
@@ -286,14 +286,18 @@ function projectRecords(locale: Locale): SearchRecord[] {
   })
 }
 
-function contributionRecords(locale: Locale): SearchRecord[] {
+async function contributionRecords(locale: Locale): Promise<SearchRecord[]> {
   const copy = getContributionsCopy(locale)
-  return getContributions(locale).map((entry) => {
+  const { entries } = await getContributionData(locale)
+  return entries.map((entry) => {
     const context = [
       entry.project,
       entry.organization,
       `${entry.repository}#${entry.number}`,
-      `${copy.mergedLabel} ${entry.mergedAt}`
+      `${copy.mergedLabel} ${entry.mergedAt}`,
+      ...entry.tickets.map(
+        (ticket) => `Trac #${ticket.number} (${copy.severityLabel}: ${ticket.severity})`
+      )
     ].join(" — ")
     return record(
       `contribution:${entry.id}`,
@@ -302,7 +306,7 @@ function contributionRecords(locale: Locale): SearchRecord[] {
         evidenceType: "inspectable_public_artifact",
         claim: entry.title,
         context,
-        artifactUrls: [entry.url]
+        artifactUrls: [entry.url, ...entry.tickets.map((ticket) => ticket.url)]
       },
       `${copy.title} ${entry.title} ${entry.repository} ${context}`
     )
@@ -352,21 +356,20 @@ function postRecords(locale: Locale): SearchRecord[] {
   ])
 }
 
-const recordsByLocale = new Map<Locale, SearchRecord[]>()
+const staticRecordsByLocale = new Map<Locale, SearchRecord[]>()
 
-function allRecords(locale: Locale): SearchRecord[] {
-  const existing = recordsByLocale.get(locale)
+function staticRecords(locale: Locale): SearchRecord[] {
+  const existing = staticRecordsByLocale.get(locale)
   if (existing) return existing
   const records = [
     ...profileRecords(locale),
     ...experienceRecords(locale),
     ...projectRecords(locale),
     labsInfrastructureRecord(locale),
-    ...contributionRecords(locale),
     ...postRecords(locale),
     ...recommendationRecords(locale)
   ]
-  recordsByLocale.set(locale, records)
+  staticRecordsByLocale.set(locale, records)
   return records
 }
 
@@ -416,8 +419,12 @@ function uniqueTopics(topics: string[]): string[] {
   })
 }
 
-export function findProfessionalEvidence(topics: string[], locale: Locale, limitPerTopic = 5) {
-  const records = allRecords(locale)
+export async function findProfessionalEvidence(
+  topics: string[],
+  locale: Locale,
+  limitPerTopic = 5
+) {
+  const records = [...staticRecords(locale), ...(await contributionRecords(locale))]
   return {
     locale,
     disclaimer: disclaimers[locale],

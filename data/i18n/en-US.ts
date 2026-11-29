@@ -328,7 +328,7 @@ export const enUSDictionary: LocaleDictionary = {
         {
           name: "find_evidence",
           description:
-            "Find source-linked public evidence for concise topics without generating a candidate score."
+            "Find source-linked public evidence for concise topics without generating a candidate score. Django contributions include the severity recorded on each linked Trac ticket."
         },
         {
           name: "get_project",

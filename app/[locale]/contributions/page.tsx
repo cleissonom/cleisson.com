@@ -1,14 +1,13 @@
 import Image from "next/image"
 import { notFound } from "next/navigation"
+import { Fragment } from "react"
 
 import { Lead, PageHeader, SectionStack } from "@/components/design-system"
 import { JsonLd } from "@/components/json-ld"
 import {
-  STARS_CHECKED_AT,
   formatPullRequestCount,
   formatStars,
-  getContributionGroups,
-  getContributions,
+  getContributionData,
   getContributionsCopy,
   type Contribution,
   type ContributionGroup
@@ -26,11 +25,11 @@ type PageProps = { params: Promise<{ locale: string }> }
 
 const dateOptions = { day: "numeric", month: "short", year: "numeric" } as const
 
-const logos = {
-  "Amazon Web Services": { name: "aws", width: 72, height: 43, dark: true },
-  "Netflix Skunkworks": { name: "netflix", width: 26, height: 47, dark: false },
-  "Django Software Foundation": { name: "django", width: 90, height: 32, dark: true }
-} as const
+const logos = new Map<string, { name: string; width: number; height: number; dark: boolean }>([
+  ["Amazon Web Services", { name: "aws", width: 72, height: 43, dark: true }],
+  ["Netflix Skunkworks", { name: "netflix", width: 26, height: 47, dark: false }],
+  ["Django Software Foundation", { name: "django", width: 90, height: 32, dark: true }]
+])
 
 export async function generateMetadata({ params }: PageProps) {
   const { locale } = await params
@@ -45,7 +44,8 @@ export async function generateMetadata({ params }: PageProps) {
 }
 
 function ProjectMark({ organization }: { organization: Contribution["organization"] }) {
-  const logo = logos[organization]
+  const logo = logos.get(organization)
+  if (!logo) return null
   return (
     <span className={styles.mark} aria-hidden="true">
       <Image
@@ -70,6 +70,10 @@ function ProjectMark({ organization }: { organization: Contribution["organizatio
   )
 }
 
+function ticketLabel(ticket: Contribution["tickets"][number]) {
+  return `${ticket.severity} (#${ticket.number})`
+}
+
 function PullRequestItem({ item, locale }: { item: Contribution; locale: Locale }) {
   const copy = getContributionsCopy(locale)
   return (
@@ -84,6 +88,18 @@ function PullRequestItem({ item, locale }: { item: Contribution; locale: Locale 
           {formatContentDate(item.mergedAt, locale, dateOptions)}
         </time>
       </p>
+      {item.tickets.length > 0 && (
+        <p className={styles.meta}>
+          {copy.severityLabel}
+          {" · "}
+          {item.tickets.map((ticket, index) => (
+            <Fragment key={ticket.number}>
+              {index > 0 && ", "}
+              <a href={ticket.url}>{ticketLabel(ticket)}</a>
+            </Fragment>
+          ))}
+        </p>
+      )}
     </li>
   )
 }
@@ -133,14 +149,14 @@ function RepositoryGroup({
 export default async function ContributionsPage({ params }: PageProps) {
   const { locale } = await params
   if (!isLocale(locale)) notFound()
-  const { title, lead, starsCheckedLabel } = getContributionsCopy(locale)
-  const rows = getContributions(locale)
+  const { title, lead, starsCheckedLabel, severityLabel } = getContributionsCopy(locale)
+  const { entries, groups, starsCheckedAt } = await getContributionData(locale)
   const url = absoluteUrl(`/${locale}/contributions`)
   const breadcrumbs = breadcrumbJsonLd([
     { name: getDictionary(locale).ui.nav.home, url: absoluteUrl(`/${locale}`) },
     { name: title, url }
   ])
-  const starsChecked = formatContentDate(STARS_CHECKED_AT, locale, dateOptions)
+  const starsChecked = formatContentDate(starsCheckedAt, locale, dateOptions)
   return (
     <SectionStack aria-labelledby="contributions-title">
       <JsonLd id="contributions-breadcrumb-jsonld" data={breadcrumbs} />
@@ -155,11 +171,14 @@ export default async function ContributionsPage({ params }: PageProps) {
           url,
           mainEntity: {
             "@type": "ItemList",
-            itemListElement: rows.map((row, index) => ({
+            itemListElement: entries.map((row, index) => ({
               "@type": "ListItem",
               position: index + 1,
               name: row.title,
-              url: row.url
+              url: row.url,
+              ...(row.tickets.length > 0 && {
+                description: `${severityLabel} · ${row.tickets.map(ticketLabel).join(", ")}`
+              })
             }))
           }
         }}
@@ -170,7 +189,7 @@ export default async function ContributionsPage({ params }: PageProps) {
       </PageHeader>
       <div>
         <ul className={styles.list} role="list">
-          {getContributionGroups(locale).map((group, index) => (
+          {groups.map((group, index) => (
             <RepositoryGroup
               key={group.repository}
               group={group}

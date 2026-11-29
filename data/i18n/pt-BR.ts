@@ -330,7 +330,7 @@ export const ptBRDictionary: LocaleDictionary = {
         {
           name: "find_evidence",
           description:
-            "Encontra evidências públicas ligadas às fontes para tópicos concisos, sem gerar uma nota de candidato."
+            "Encontra evidências públicas ligadas às fontes para tópicos concisos, sem gerar uma nota de candidato. As contribuições para o Django incluem a gravidade registrada em cada ticket vinculado no Trac."
         },
         {
           name: "get_project",
