@@ -47,13 +47,15 @@ test("page and contribution copy are translated without changing the evidence ID
   assert.equal(zed.organization, "Zed Industries")
 })
 
-test("contributions to one repository share a group, newest first, with its star count", () => {
+test("contributions to one repository share a group sorted by stars descending", () => {
   const newestFirst = (items) =>
     items.every((item, index) => index === 0 || items[index - 1].mergedAt >= item.mergedAt)
+  const starsDescending = (items) =>
+    items.every((item, index) => index === 0 || items[index - 1].stars >= item.stars)
   for (const locale of locales) {
     const { groups, entries } = contributionDataFromFeed(locale, snapshot)
     assert.equal(new Set(groups.map(({ repository }) => repository)).size, groups.length)
-    assert.ok(newestFirst(groups.map(({ contributions }) => contributions[0])))
+    assert.ok(starsDescending(groups))
     assert.deepEqual(
       groups.flatMap(({ contributions }) => contributions.map(({ id }) => id)).sort(),
       entries.map(({ id }) => id).sort()
@@ -87,7 +89,7 @@ test("the feed adds new repositories automatically and keeps every Django ticket
             number: 10,
             title: "A newly merged fix",
             url: "https://github.com/example/first-contribution/pull/10",
-            mergedAt: "2026-11-28T11:00:00Z",
+            mergedAt: "2026-11-29T11:00:00Z",
             tickets: []
           }
         ]
@@ -116,18 +118,18 @@ test("the feed adds new repositories automatically and keeps every Django ticket
     groups.map((group) => group.repository),
     ["django/django", "example/first-contribution"]
   )
-  assert.deepEqual(entries[0].tickets, [
+  assert.deepEqual(entries[1].tickets, [
     { number: 70, severity: "Release blocker", url: "https://code.djangoproject.com/ticket/70" },
     { number: 71, severity: "Low", url: "https://code.djangoproject.com/ticket/71" }
   ])
-  assert.equal(entries[1].title, "A newly merged fix")
-  assert.equal(entries[1].organization, "example")
-  assert.equal(entries[1].project, "first-contribution")
-  assert.deepEqual(entries[1].tickets, [])
+  assert.equal(entries[0].title, "A newly merged fix")
+  assert.equal(entries[0].organization, "example")
+  assert.equal(entries[0].project, "first-contribution")
+  assert.deepEqual(entries[0].tickets, [])
   assert.equal(groups[1].stars, 15)
   const django = fixture.repositories[1].pullRequests[0]
   django.tickets = []
-  assert.deepEqual(contributionDataFromFeed("en-US", fixture).entries[0].tickets, [])
+  assert.deepEqual(contributionDataFromFeed("en-US", fixture).entries[1].tickets, [])
   django.url = "https://example.com/wrong"
   assert.throws(() => contributionDataFromFeed("en-US", fixture), /Invalid upstream pull request/)
 })

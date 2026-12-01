@@ -154,10 +154,18 @@ function localizeRepository(
   }
 }
 
+function byStarsThenNewest(a: ContributionGroup, b: ContributionGroup) {
+  return (
+    b.stars - a.stars ||
+    newestFirst(a.contributions[0], b.contributions[0]) ||
+    a.repository.localeCompare(b.repository)
+  )
+}
+
 function localizeFeed(locale: Locale, feed: ContributionFeed) {
   const groups = feed.repositories
     .map((repo) => localizeRepository(locale, repo))
-    .sort((a, b) => newestFirst(a.contributions[0], b.contributions[0]))
+    .sort(byStarsThenNewest)
   return {
     starsCheckedAt: feed.starsCheckedAt,
     groups,
