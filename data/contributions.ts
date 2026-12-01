@@ -30,11 +30,6 @@ const titles: Record<string, Record<Locale, string> | undefined> = {
     "pt-BR": "Respeitar a indentação configurada ao organizar imports com vtsls",
     "es-ES": "Respetar la sangría configurada al organizar imports con vtsls"
   },
-  "django/django#22333": {
-    "en-US": "Keep deferred foreign keys from breaking the admin changelist",
-    "pt-BR": "Evitar que chaves estrangeiras adiadas quebrem a listagem do admin",
-    "es-ES": "Evitar que las claves foráneas diferidas rompan el listado del admin"
-  },
   "aws-powertools/powertools-lambda-python#8876": {
     "en-US": "Keep cookie expiry times correct across time zones",
     "pt-BR": "Corrigir a expiração de cookies entre fusos horários",
