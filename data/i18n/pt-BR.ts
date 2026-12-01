@@ -221,7 +221,7 @@ export const ptBRDictionary: LocaleDictionary = {
     home: {
       breadcrumbLabel: "Início",
       contributionsLink:
-        "Minhas contribuições para projetos de código aberto da Netflix, da AWS e do Django",
+        "Minhas contribuições para projetos de código aberto do Zed, do Django, da AWS e da Netflix",
       keywords: [
         "Desenvolvimento de Software",
         "Infraestrutura em Nuvem",

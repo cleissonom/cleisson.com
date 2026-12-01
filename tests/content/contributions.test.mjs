@@ -37,10 +37,14 @@ test("page and contribution copy are translated without changing the evidence ID
   for (const [position, original] of translations[0].entries()) {
     const rows = translations.map((items) => items[position])
     assert.ok(rows.every(({ id }) => id === original.id))
-    if (original.id === "django/django#22332") {
+    if (original.id === "django/django#22332" || original.id === "zed-industries/zed#67428") {
       assert.equal(new Set(rows.map(({ title }) => title)).size, 3)
     }
   }
+  const zed = translations[0].find(({ id }) => id === "zed-industries/zed#67428")
+  assert.ok(zed, "Expected bundled snapshot to include zed-industries/zed#67428")
+  assert.equal(zed.project, "Zed")
+  assert.equal(zed.organization, "Zed Industries")
 })
 
 test("contributions to one repository share a group, newest first, with its star count", () => {

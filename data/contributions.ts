@@ -19,11 +19,17 @@ const repositoryNames: Record<string, RepositoryDetails | undefined> = {
   "netflix-skunkworks/service-capacity-modeling": {
     project: "Service Capacity Modeling",
     organization: "Netflix Skunkworks"
-  }
+  },
+  "zed-industries/zed": { project: "Zed", organization: "Zed Industries" }
 }
 
 // Optional editorial translations. Unlisted pull requests keep their upstream title in every locale.
 const titles: Record<string, Record<Locale, string> | undefined> = {
+  "zed-industries/zed#67428": {
+    "en-US": "Respect indentation settings when organizing imports with vtsls",
+    "pt-BR": "Respeitar a indentação configurada ao organizar imports com vtsls",
+    "es-ES": "Respetar la sangría configurada al organizar imports con vtsls"
+  },
   "django/django#22332": {
     "en-US": "Preserve the order of sliced querysets in model formsets",
     "pt-BR": "Preservar a ordem de querysets fatiados nos formsets de modelo",

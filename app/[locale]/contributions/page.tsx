@@ -28,7 +28,8 @@ const dateOptions = { day: "numeric", month: "short", year: "numeric" } as const
 const logos = new Map<string, { name: string; width: number; height: number; dark: boolean }>([
   ["Amazon Web Services", { name: "aws", width: 72, height: 43, dark: true }],
   ["Netflix Skunkworks", { name: "netflix", width: 26, height: 47, dark: false }],
-  ["Django Software Foundation", { name: "django", width: 90, height: 32, dark: true }]
+  ["Django Software Foundation", { name: "django", width: 90, height: 32, dark: true }],
+  ["Zed Industries", { name: "zed", width: 90, height: 30, dark: true }]
 ])
 
 export async function generateMetadata({ params }: PageProps) {
