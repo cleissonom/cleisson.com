@@ -3,7 +3,8 @@ import { expect, test } from "@playwright/test"
 const brandedRepositories = new Set([
   "django/django",
   "aws-powertools/powertools-lambda-python",
-  "Netflix-Skunkworks/service-capacity-modeling"
+  "Netflix-Skunkworks/service-capacity-modeling",
+  "zed-industries/zed"
 ])
 
 test("links both ticket severities for the Django raw-block fix", async ({ page }) => {

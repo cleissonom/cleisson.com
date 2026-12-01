@@ -21,7 +21,7 @@ This site is the primary source for Cleisson's professional profile, experience,
 - [About](https://www.cleisson.com/en-US/about.md): Full professional profile and verified links.
 - [Experience](https://www.cleisson.com/en-US/experience.md): Employment history, roles, outcomes, and recommendations.
 - [Projects](https://www.cleisson.com/en-US/projects.md): Engineering projects, including tools maintained in Cleisson Labs and their shared CI workflows.
-- [Open-source contributions](https://www.cleisson.com/en-US/contributions.md): Changes contributed to Powertools for AWS Lambda, Netflix Skunkworks and Django, with links to the merged pull requests.
+- [Open-source contributions](https://www.cleisson.com/en-US/contributions.md): Changes contributed to Zed, Django, Powertools for AWS Lambda and Netflix Skunkworks, with links to the merged pull requests.
 - [Hercília Construções](https://www.cleisson.com/en-US/projects/hercilia-construcoes.md): Website and product catalog for Cleisson's family building materials store in his hometown, Picos.
 - [Falling Blocks](https://www.cleisson.com/en-US/games/falling-blocks.md): Falling-block puzzle with six mixed-size shapes, a 12×20 board, complete horizontal row clearing, touch controls and fullscreen play.
 - [Sudoku](https://www.cleisson.com/en-US/games/sudoku.md): Classic 9×9 Sudoku with unique puzzles, pencil notes, explained hints, keyboard and touch controls, and locally saved progress and best unassisted times.
@@ -37,7 +37,7 @@ This site is the primary source for Cleisson's professional profile, experience,
 - [Sobre](https://www.cleisson.com/pt-BR/about.md): Perfil profissional completo e links verificados.
 - [Experiência](https://www.cleisson.com/pt-BR/experience.md): Histórico profissional, funções, resultados e recomendações.
 - [Projetos](https://www.cleisson.com/pt-BR/projects.md): Projetos de engenharia, incluindo as ferramentas do Cleisson Labs e seus workflows de CI compartilhados.
-- [Contribuições de código aberto](https://www.cleisson.com/pt-BR/contributions.md): Alterações no Powertools para AWS Lambda, no Netflix Skunkworks e no Django, com links para os pull requests integrados.
+- [Contribuições de código aberto](https://www.cleisson.com/pt-BR/contributions.md): Alterações no Zed, no Django, no Powertools para AWS Lambda e no Netflix Skunkworks, com links para os pull requests integrados.
 - [Jogos](https://www.cleisson.com/pt-BR/games.md): Jogos de navegador com regras compiladas para WebAssembly.
 - [Hercília Construções](https://www.cleisson.com/pt-BR/projects/hercilia-construcoes.md): Site e catálogo da loja de materiais de construção da família de Cleisson em Picos, sua cidade natal.
 - [Falling Blocks](https://www.cleisson.com/pt-BR/games/falling-blocks.md): Quebra-cabeça de blocos com seis formatos, tabuleiro 12×20, remoção de linhas horizontais completas, controles de toque e tela cheia.
@@ -54,7 +54,7 @@ This site is the primary source for Cleisson's professional profile, experience,
 - [Sobre mí](https://www.cleisson.com/es-ES/about.md): Perfil profesional completo y enlaces verificados.
 - [Experiencia](https://www.cleisson.com/es-ES/experience.md): Historial laboral, funciones, resultados y recomendaciones.
 - [Proyectos](https://www.cleisson.com/es-ES/projects.md): Proyectos de ingeniería, incluidas las herramientas de Cleisson Labs y sus flujos de CI compartidos.
-- [Contribuciones al código abierto](https://www.cleisson.com/es-ES/contributions.md): Cambios en Powertools para AWS Lambda, Netflix Skunkworks y Django, con enlaces a los pull requests integrados.
+- [Contribuciones al código abierto](https://www.cleisson.com/es-ES/contributions.md): Cambios en Zed, Django, Powertools para AWS Lambda y Netflix Skunkworks, con enlaces a los pull requests integrados.
 - [Juegos](https://www.cleisson.com/es-ES/games.md): Juegos de navegador con reglas compiladas a WebAssembly.
 - [Hercília Construções](https://www.cleisson.com/es-ES/projects/hercilia-construcoes.md): Sitio web y catálogo de la tienda de materiales de construcción de la familia de Cleisson en Picos, su ciudad natal.
 - [Falling Blocks](https://www.cleisson.com/es-ES/games/falling-blocks.md): Rompecabezas de bloques con seis formas, tablero de 12×20, eliminación de filas horizontales completas, controles táctiles y pantalla completa.

@@ -221,7 +221,7 @@ export const esESDictionary: LocaleDictionary = {
     home: {
       breadcrumbLabel: "Inicio",
       contributionsLink:
-        "Mis contribuciones a proyectos de código abierto de Netflix, AWS y Django",
+        "Mis contribuciones a proyectos de código abierto de Zed, Django, AWS y Netflix",
       keywords: [
         "Ingeniería backend",
         "Infraestructura en la nube",
