@@ -37,7 +37,7 @@ test("page and contribution copy are translated without changing the evidence ID
   for (const [position, original] of translations[0].entries()) {
     const rows = translations.map((items) => items[position])
     assert.ok(rows.every(({ id }) => id === original.id))
-    if (original.id === "django/django#22332" || original.id === "zed-industries/zed#67428") {
+    if (original.id === "django/django#22322" || original.id === "zed-industries/zed#67428") {
       assert.equal(new Set(rows.map(({ title }) => title)).size, 3)
     }
   }

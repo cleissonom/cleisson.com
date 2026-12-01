@@ -30,11 +30,6 @@ const titles: Record<string, Record<Locale, string> | undefined> = {
     "pt-BR": "Respeitar a indentação configurada ao organizar imports com vtsls",
     "es-ES": "Respetar la sangría configurada al organizar imports con vtsls"
   },
-  "django/django#22332": {
-    "en-US": "Preserve the order of sliced querysets in model formsets",
-    "pt-BR": "Preservar a ordem de querysets fatiados nos formsets de modelo",
-    "es-ES": "Conservar el orden de los querysets rebanados en los formsets de modelo"
-  },
   "django/django#22333": {
     "en-US": "Keep deferred foreign keys from breaking the admin changelist",
     "pt-BR": "Evitar que chaves estrangeiras adiadas quebrem a listagem do admin",
