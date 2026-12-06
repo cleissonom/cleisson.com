@@ -20,11 +20,17 @@ const repositoryNames: Record<string, RepositoryDetails | undefined> = {
     project: "Service Capacity Modeling",
     organization: "Netflix Skunkworks"
   },
-  "zed-industries/zed": { project: "Zed", organization: "Zed Industries" }
+  "zed-industries/zed": { project: "Zed", organization: "Zed Industries" },
+  "pytest-dev/pytest": { project: "pytest", organization: "pytest-dev" }
 }
 
 // Optional editorial translations. Unlisted pull requests keep their upstream title in every locale.
 const titles: Record<string, Record<Locale, string> | undefined> = {
+  "pytest-dev/pytest#15418": {
+    "en-US": "Exclude patch.multiple keyword arguments from fixture requests",
+    "pt-BR": "Excluir argumentos nomeados de patch.multiple das requisições de fixtures",
+    "es-ES": "Excluir argumentos con nombre de patch.multiple de las solicitudes de fixtures"
+  },
   "zed-industries/zed#67428": {
     "en-US": "Respect indentation settings when organizing imports with vtsls",
     "pt-BR": "Respeitar a indentação configurada ao organizar imports com vtsls",

@@ -29,7 +29,8 @@ const logos = new Map<string, { name: string; width: number; height: number; dar
   ["Amazon Web Services", { name: "aws", width: 72, height: 43, dark: true }],
   ["Netflix Skunkworks", { name: "netflix", width: 26, height: 47, dark: false }],
   ["Django Software Foundation", { name: "django", width: 90, height: 32, dark: true }],
-  ["Zed Industries", { name: "zed", width: 90, height: 30, dark: true }]
+  ["Zed Industries", { name: "zed", width: 90, height: 30, dark: true }],
+  ["pytest-dev", { name: "pytest", width: 50, height: 47, dark: false }]
 ])
 
 export async function generateMetadata({ params }: PageProps) {

@@ -219,7 +219,7 @@ export const enUSDictionary: LocaleDictionary = {
   pages: {
     home: {
       breadcrumbLabel: "Home",
-      contributionsLink: "My open source contributions to Zed, Django, AWS and Netflix",
+      contributionsLink: "My open source contributions to Zed, Django, pytest, AWS and Netflix",
       keywords: [
         "Backend Engineering",
         "Cloud Infrastructure",

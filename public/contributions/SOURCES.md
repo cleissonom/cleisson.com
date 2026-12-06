@@ -11,5 +11,6 @@ These marks identify the projects and organizations whose upstream pull requests
 | `django-dark.webp` | [Negative Django wordmark](https://www.djangoproject.com/m/img/logos/django-logo-negative.svg) from the same collection                                                                                                                                   |
 | `zed.webp`         | [Brand Blue and Black Zed wordmark](https://zed.dev/_next/static/media/logo-new-blue-black.3_6bkayi9-u4j.png) from [The Zed Brand](https://zed.dev/brand)                                                                                                 |
 | `zed-dark.webp`    | [Brand Blue and White Zed wordmark](https://zed.dev/_next/static/media/logo-new-blue-white.20gadidtceld_.png) from [The Zed Brand](https://zed.dev/brand)                                                                                                 |
+| `pytest.webp`      | [pytest vector logo](https://github.com/pytest-dev/pytest/blob/main/doc/en/img/pytest_logo_curves.svg) from the [pytest design repository](https://github.com/pytest-dev/design)                                                                          |
 
 The local WebP files preserve the marks’ colors and proportions. Artwork was trimmed of transparent outer pixels and reduced to display size. The page supplies its surrounding clear space.
