@@ -96,8 +96,8 @@ export default async function LocaleHomePage({ params }: { params: Promise<{ loc
               <Image
                 src="/about/profile.webp"
                 alt={siteIdentity.name}
-                width={448}
-                height={459}
+                width={460}
+                height={460}
                 sizes="(min-width: 768px) 208px, 144px"
                 loading="eager"
               />
