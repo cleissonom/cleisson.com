@@ -37,7 +37,11 @@ test("page and contribution copy are translated without changing the evidence ID
   for (const [position, original] of translations[0].entries()) {
     const rows = translations.map((items) => items[position])
     assert.ok(rows.every(({ id }) => id === original.id))
-    if (original.id === "django/django#22322" || original.id === "zed-industries/zed#67428") {
+    if (
+      original.id === "django/django#22322" ||
+      original.id === "zed-industries/zed#67428" ||
+      original.id === "pytest-dev/pytest#15418"
+    ) {
       assert.equal(new Set(rows.map(({ title }) => title)).size, 3)
     }
   }
@@ -45,6 +49,10 @@ test("page and contribution copy are translated without changing the evidence ID
   assert.ok(zed, "Expected bundled snapshot to include zed-industries/zed#67428")
   assert.equal(zed.project, "Zed")
   assert.equal(zed.organization, "Zed Industries")
+  const pytest = translations[0].find(({ id }) => id === "pytest-dev/pytest#15418")
+  assert.ok(pytest, "Expected bundled snapshot to include pytest-dev/pytest#15418")
+  assert.equal(pytest.project, "pytest")
+  assert.equal(pytest.organization, "pytest-dev")
 })
 
 test("contributions to one repository share a group sorted by stars descending", () => {
