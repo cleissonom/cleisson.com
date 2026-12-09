@@ -5,7 +5,8 @@ const brandedRepositories = new Set([
   "aws-powertools/powertools-lambda-python",
   "Netflix-Skunkworks/service-capacity-modeling",
   "zed-industries/zed",
-  "pytest-dev/pytest"
+  "pytest-dev/pytest",
+  "nodejs/node"
 ])
 
 test("links both ticket severities for the Django raw-block fix", async ({ page }) => {

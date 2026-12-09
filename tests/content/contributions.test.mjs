@@ -40,11 +40,16 @@ test("page and contribution copy are translated without changing the evidence ID
     if (
       original.id === "django/django#22322" ||
       original.id === "zed-industries/zed#67428" ||
-      original.id === "pytest-dev/pytest#15418"
+      original.id === "pytest-dev/pytest#15418" ||
+      original.id === "nodejs/node#67760"
     ) {
       assert.equal(new Set(rows.map(({ title }) => title)).size, 3)
     }
   }
+  const node = translations[0].find(({ id }) => id === "nodejs/node#67760")
+  assert.ok(node, "Expected bundled snapshot to include nodejs/node#67760")
+  assert.equal(node.project, "Node.js")
+  assert.equal(node.organization, "OpenJS Foundation")
   const zed = translations[0].find(({ id }) => id === "zed-industries/zed#67428")
   assert.ok(zed, "Expected bundled snapshot to include zed-industries/zed#67428")
   assert.equal(zed.project, "Zed")
