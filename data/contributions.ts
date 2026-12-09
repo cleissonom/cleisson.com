@@ -21,11 +21,17 @@ const repositoryNames: Record<string, RepositoryDetails | undefined> = {
     organization: "Netflix Skunkworks"
   },
   "zed-industries/zed": { project: "Zed", organization: "Zed Industries" },
-  "pytest-dev/pytest": { project: "pytest", organization: "pytest-dev" }
+  "pytest-dev/pytest": { project: "pytest", organization: "pytest-dev" },
+  "nodejs/node": { project: "Node.js", organization: "OpenJS Foundation" }
 }
 
 // Optional editorial translations. Unlisted pull requests keep their upstream title in every locale.
 const titles: Record<string, Record<Locale, string> | undefined> = {
+  "nodejs/node#67760": {
+    "en-US": "Clarify how StringDecoder.end() handles incomplete input",
+    "pt-BR": "Esclarecer como StringDecoder.end() trata entradas incompletas",
+    "es-ES": "Aclarar cómo StringDecoder.end() maneja las entradas incompletas"
+  },
   "pytest-dev/pytest#15418": {
     "en-US": "Exclude patch.multiple keyword arguments from fixture requests",
     "pt-BR": "Excluir argumentos nomeados de patch.multiple das requisições de fixtures",

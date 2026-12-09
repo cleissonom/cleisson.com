@@ -30,7 +30,8 @@ const logos = new Map<string, { name: string; width: number; height: number; dar
   ["Netflix Skunkworks", { name: "netflix", width: 26, height: 47, dark: false }],
   ["Django Software Foundation", { name: "django", width: 90, height: 32, dark: true }],
   ["Zed Industries", { name: "zed", width: 90, height: 30, dark: true }],
-  ["pytest-dev", { name: "pytest", width: 50, height: 47, dark: false }]
+  ["pytest-dev", { name: "pytest", width: 50, height: 47, dark: false }],
+  ["OpenJS Foundation", { name: "node", width: 90, height: 27, dark: true }]
 ])
 
 export async function generateMetadata({ params }: PageProps) {
