@@ -201,13 +201,24 @@ test("the MCP exposes read-only evidence tools, resources, and prompts", async (
       name: "get_profile",
       arguments: { locale: "pt-BR" }
     })
-    assert.match(portugueseProfile.structuredContent?.headline ?? "", /Desenvolvedor/)
+    assert.match(
+      portugueseProfile.structuredContent?.headline ?? "",
+      /Engenheiro de Software Líder/
+    )
     assert.match(portugueseProfile.structuredContent?.sourceUrl ?? "", /\/pt-BR\/about$/)
 
     const search = await client.callTool({
       name: "find_evidence",
       arguments: {
-        topics: ["Kubernetes", "Go", "Google Workspace", "GraphQL", "DevImg", "Python Kubernetes"],
+        topics: [
+          "Kubernetes",
+          "Go",
+          "Google Workspace",
+          "GraphQL",
+          "Elixir",
+          "DevImg",
+          "Python Kubernetes"
+        ],
         locale: "en-US"
       }
     })
@@ -218,10 +229,8 @@ test("the MCP exposes read-only evidence tools, resources, and prompts", async (
       topicResults.find(({ topic }) => topic === "Google Workspace")?.status,
       "no_public_evidence"
     )
-    assert.equal(
-      topicResults.find(({ topic }) => topic === "GraphQL")?.status,
-      "no_public_evidence"
-    )
+    assert.equal(topicResults.find(({ topic }) => topic === "GraphQL")?.status, "direct")
+    assert.equal(topicResults.find(({ topic }) => topic === "Elixir")?.status, "no_public_evidence")
     assert.equal(
       topicResults.find(({ topic }) => topic === "Python Kubernetes")?.status,
       "adjacent"

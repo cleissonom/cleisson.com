@@ -7,9 +7,9 @@ import test from "node:test"
 const root = process.cwd()
 const locales = ["en-US", "pt-BR", "es-ES"]
 const resumeSha256ByLocale = {
-  "en-US": "49c29a9874a37bc39de8588f997a24e869e44756e943b2009965de02f2084982",
-  "pt-BR": "97944ab0ab2192a40a742180a7d7e0aa7be8331381732c324be34d8a777d599a",
-  "es-ES": "109e70ac0c6e4848334cde9465db9020e8f8a524ff83a242844cb4d48246bdf7"
+  "en-US": "35218aca7c7c59d2d555430384ae2e3be74140e192477aebaa2c03e3b47cc34c",
+  "pt-BR": "3d98b4c97403c5c1aa26b9fc26106387d82a3a79da01dbfaaf25a29c9427de3a",
+  "es-ES": "2ef4c5703eb19606ad5d7c88965535498f67da96cbb0b0a725681e73021c94eb"
 }
 
 function exists(relativePath) {

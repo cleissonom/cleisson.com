@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: SITE_NAME,
     short_name: SITE_SHORT_TITLE,
     description:
-      "Senior Software Engineer focused on backend systems, cloud infrastructure, and scalable software.",
+      "Lead Software Engineer focused on distributed systems, cloud infrastructure, Kubernetes, and AI-powered software.",
     start_url: "/",
     display: "standalone",
     background_color: "#0B0D10",

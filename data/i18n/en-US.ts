@@ -52,9 +52,9 @@ const recommendationTranslations: RecommendationTranslationsById = {
 
 export const enUSDictionary: LocaleDictionary = {
   site: {
-    shortTitle: "Senior Software Engineer",
+    shortTitle: "Lead Software Engineer",
     headline:
-      "Senior Software Engineer | Node.js, Python & AWS Specialist | Scalable Systems | Kubernetes | System Design | Building AI-Powered Products"
+      "Lead Software Engineer | Distributed Systems, Platform Engineering & AI | Python, AWS, Kubernetes & TypeScript"
   },
   ui: {
     nav: {
@@ -107,21 +107,21 @@ export const enUSDictionary: LocaleDictionary = {
   },
   content: {
     about: [
-      "Senior Software Engineer specializing in backend development, cloud infrastructure, and scalable systems.",
-      "I work on designing and building production software using Node.js, Python, AWS, Kubernetes, and modern cloud-native technologies.",
-      "My experience includes designing scalable backend systems, building cloud infrastructure, developing APIs and distributed systems, and contributing to architecture decisions in startup and international environments.",
-      "I am passionate about system design, performance, and building reliable software. Outside of work, I explore new technologies and build personal projects."
+      "Lead Software Engineer specializing in backend systems, distributed architectures, cloud infrastructure, and platform reliability.",
+      "I design and operate production software using Python, TypeScript, AWS, Kubernetes, OpenTelemetry, and event-driven cloud-native architectures.",
+      "My experience spans leading architecture and delivery across a 45+ microservice AWS EKS platform, bootstrapping core backend services from scratch, driving fleet-wide observability and resilience initiatives, and shipping AI-enabled products in startup and international remote environments.",
+      "I care deeply about system design, performance, and maintainable engineering standards. Outside of work, I build open-source developer tools in Rust and TypeScript and contribute to upstream ecosystems."
     ],
     focusAreas: [
-      "Backend Engineering",
+      "Backend & Distributed Systems",
       "Cloud Infrastructure",
-      "Distributed Systems",
+      "Platform Engineering",
+      "Observability & Reliability",
       "System Design",
-      "Scalability & Performance",
       "AWS",
       "Kubernetes",
-      "Node.js",
       "Python",
+      "TypeScript",
       "AI-powered products"
     ],
     experienceTimeline: [
@@ -131,18 +131,27 @@ export const enUSDictionary: LocaleDictionary = {
         location: "United States - Remote",
         roles: [
           {
-            title: "Senior Software Engineer - Encore Project",
-            period: "Jul 2024 - Present",
+            title: "Lead Software Engineer - Encore Project",
+            period: "Jun 2026 - Present",
             bullets: [
-              "Migrated a Django monolith to microservices using Kubernetes (EKS) and Python, improving scalability and deployment reliability.",
-              "Designed cloud-native services leveraging AWS (RDS, Bedrock, SSM, SQS, EventBridge, EKS).",
-              "Migrated infrastructure from Terraform and Helm to AWS CDK, standardizing infrastructure as code.",
-              "Built and maintained CI/CD pipelines with Octopus Deploy, Kubernetes manifests, and shell automation.",
-              "Architected event-driven systems using SQS and SNS, background workers, and Redis for caching and distributed processing.",
-              "Developed AI-powered features including audio transcription, content highlighting, and data transformation.",
-              "Integrated LLM providers such as OpenAI, Perplexity, and Anthropic (via Bedrock) for analysis, summarization, and automation.",
-              "Designed scalable architectures, defined service boundaries, and led implementation planning.",
-              "Collaborated on user-focused features, ensuring performance, compliance, and reliability in production environments."
+              "Lead technical architecture, service design, and production delivery across a 45+ microservice platform on AWS EKS, reviewing 1,100+ peer pull requests in 2026 and coordinating multi-service releases.",
+              "Authored core standards of the Microservices Engineering Handbook and Backstage TechDocs documentation, codifying domain boundaries, transactional event outboxes, and independent worker and API isolation.",
+              "Led fleet-wide observability and Kubernetes resilience hardening: OpenTelemetry log-trace correlation, Prometheus and Grafana RED rules, YACE CloudWatch metrics (ALB, NLB, RDS Proxy), PodDisruptionBudgets, TopologySpreadConstraints, graceful shutdown drain hooks, and EKS NetworkPolicies.",
+              "Standardized outbound I/O, AWS SDK, and PostgreSQL/RDS Proxy timeout hygiene across services and shipped a custom AST checker in shared CI to catch regressions automatically.",
+              "Reduced Python container cold-start latency by ~3x across 13 workloads (median API startup from 4.37s to 1.59s) through fleet-wide uv adoption and Docker build-time bytecode precompilation.",
+              "Designed and bootstrapped durable platform capabilities, including a transactional-outbox email delivery service, a Git-backed contract registry and SFTP/S3 file-delivery control plane, a MemoryDB-backed SSE notification gateway, and a Kubernetes diagnostics MCP assistant (kagent, AWS Bedrock, EKS Pod Identity)."
+            ]
+          },
+          {
+            title: "Senior Software Engineer - Encore Project",
+            period: "Jul 2024 - Jun 2026",
+            bullets: [
+              "Led the migration of a Django monolith to Python microservices on AWS EKS, defining service boundaries, rollout plans, and service ownership.",
+              "Designed and bootstrapped 10+ production services and internal tools from scratch, including OpenSearch-backed transcript search and indexing, real-time WebSocket event delivery (Quart and Redis Streams), a secrets lifecycle control plane (PostgreSQL and AWS Secrets Manager), and high-throughput content distribution pipelines.",
+              "Architected event-driven pipelines using AWS SQS, SNS, EventBridge, KEDA-scaled workers, RDS Proxy, and Redis/MemoryDB for distributed processing and caching.",
+              "Migrated infrastructure from Terraform and Helm to AWS CDK (TypeScript) and built CI/CD pipelines with GitHub Actions, Octopus Deploy, Kubernetes manifests, and SonarQube Quality Gates.",
+              "Built production AI and media processing capabilities—audio processing, transcription (Deepgram, AssemblyAI), translation, topic summarization, highlighting, and document chat—integrating Anthropic (via AWS Bedrock), OpenAI, and Perplexity with per-prompt token budgets and cost monitoring.",
+              "Contributed across the GraphQL API gateway (Graphene), SAML SSO and session-inactivity enforcement, React/TypeScript web applications, and external integration documentation (Docusaurus)."
             ]
           },
           {
@@ -222,22 +231,22 @@ export const enUSDictionary: LocaleDictionary = {
       contributionsLink:
         "My open source contributions to Node.js, Zed, Django, pytest, AWS and Netflix",
       keywords: [
-        "Backend Engineering",
+        "Backend & Distributed Systems",
         "Cloud Infrastructure",
-        "Distributed Systems",
+        "Platform Engineering",
+        "Observability & Reliability",
         "System Design",
-        "Scalability & Performance",
         "AWS",
         "Kubernetes",
-        "Node.js",
         "Python",
+        "TypeScript",
         "AI-powered products"
       ]
     },
     about: {
       metadataTitle: "About Cleisson de Oliveira Moura",
       metadataDescription:
-        "Professional profile of Cleisson de Oliveira Moura, a senior software engineer focused on backend systems, cloud infrastructure, and scalable products.",
+        "Professional profile of Cleisson de Oliveira Moura, a lead software engineer focused on distributed systems, cloud infrastructure, Kubernetes, and AI-powered products.",
       lead: "Background, technical focus, and verified professional links for Cleisson de Oliveira Moura.",
       profileHeading: "Professional profile",
       focusHeading: "Areas of expertise",
@@ -246,13 +255,13 @@ export const enUSDictionary: LocaleDictionary = {
     contact: {
       metadataTitle: "Contact Cleisson de Oliveira Moura",
       metadataDescription:
-        "How to contact Cleisson de Oliveira Moura about senior software engineering roles, technical collaboration, and professional inquiries.",
-      lead: "Use this page for a direct professional inquiry about senior software engineering work, collaboration, or the material published on this site.",
+        "How to contact Cleisson de Oliveira Moura about staff, lead, and senior software engineering roles, technical collaboration, and professional inquiries.",
+      lead: "Use this page for a direct professional inquiry about lead or senior software engineering work, collaboration, or the material published on this site.",
       sections: [
         {
           heading: "When to get in touch",
           paragraphs: [
-            "The best-fit conversations are about senior backend or full-stack engineering roles, cloud infrastructure, distributed systems, system design, developer tools, and AI-powered products. Recruiters, engineering leaders, founders, and other software professionals are welcome to write when there is a concrete role, project, technical question, or collaboration to discuss.",
+            "The best-fit conversations are about lead, staff, or senior backend and platform engineering roles, cloud infrastructure, distributed systems, observability, developer tools, and AI-powered products. Recruiters, engineering leaders, founders, and other software professionals are welcome to write when there is a concrete role, project, technical question, or collaboration to discuss.",
             "For context before contacting me, review the experience page for employment history, the projects page for public engineering work, the blog for technical writing, and the localized resume for a concise professional record. Those pages are the source of truth for claims made on this portfolio."
           ]
         },
@@ -359,7 +368,7 @@ export const enUSDictionary: LocaleDictionary = {
     experience: {
       metadataTitle: "Experience",
       metadataDescription:
-        "Senior software engineer experience across Node.js, Python, AWS, Kubernetes, microservices, AI products, and cloud infrastructure.",
+        "Lead software engineer experience across Python, TypeScript, AWS, Kubernetes, distributed systems, observability, AI products, and cloud infrastructure.",
       lead: "A detailed view of the teams, systems, and outcomes behind my software engineering work.",
       overviewHeading: "Professional profile",
       currentRoleLabel: "Current role",
@@ -559,7 +568,7 @@ export const enUSDictionary: LocaleDictionary = {
       metadataTitle: "Resume",
       metadataDescription: "Resume overview with direct PDF download and contact links.",
       summary:
-        "Senior Software Engineer focused on backend systems, cloud infrastructure, and scalable product delivery."
+        "Lead Software Engineer focused on distributed systems, cloud infrastructure, Kubernetes, observability, and AI-powered product delivery."
     },
     notFound: {
       metadataTitle: "404",

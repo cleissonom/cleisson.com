@@ -283,7 +283,7 @@ test("all documented REST operations are reachable and source-linked", async () 
 
   const search = new URLSearchParams({ locale: "en-US", limitPerTopic: "2" })
   search.append("topics", "Kubernetes")
-  search.append("topics", "GraphQL")
+  search.append("topics", "Elixir")
   const evidence = await fetchJson(`/api/v1/evidence?${search}`)
   assert.equal(evidence.response.status, 200)
   assert.equal(evidence.response.headers.get("cache-control"), "no-store")

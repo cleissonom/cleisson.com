@@ -34,7 +34,7 @@ export const rootMetadata: Metadata = {
     template: "%s"
   },
   description:
-    "Senior Software Engineer focused on backend systems, cloud infrastructure, and scalable software.",
+    "Lead Software Engineer focused on distributed systems, cloud infrastructure, Kubernetes, and AI-powered software.",
   applicationName: SITE_NAME,
   manifest: "/manifest.webmanifest",
   icons: {

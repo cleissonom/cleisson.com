@@ -4,78 +4,78 @@
     "/downloads/blog/implementation-planning-vs-desarrollo.es-ES.pdf": {
       "source": "content/blog/es-ES/implementation-planning-vs-developing.md",
       "pdfUrl": "/downloads/blog/implementation-planning-vs-desarrollo.es-ES.pdf",
-      "inputHash": "479f4ec7391b1e9b8507a4d88d0af119679151ed2d3990e1b17a51d78a48cfa8",
-      "pdfHash": "4efb58a28db48decec62c424ab79564c9872024de4c33341c38ea8ed3b3da5e5",
+      "inputHash": "33450363ecf94cff2289e0a8ca839c2a101e89a9aa4f865b669bff4502e9c192",
+      "pdfHash": "4f63fe0fcce55cbe1503dd49fbaf2860945ff5ca6775f3407b78b7132adfcf90",
       "renderer": {
-        "browser": "153.0.8010.12",
+        "browser": "159.0.8154.113",
         "platform": "darwin",
         "arch": "arm64",
-        "node": "v24.20.0",
-        "channel": "chromium"
+        "node": "v24.22.3",
+        "channel": "chrome"
       }
     },
     "/downloads/blog/implementation-planning-vs-desenvolvimento.pt-BR.pdf": {
       "source": "content/blog/pt-BR/implementation-planning-vs-developing.md",
       "pdfUrl": "/downloads/blog/implementation-planning-vs-desenvolvimento.pt-BR.pdf",
-      "inputHash": "5d5bd8de94557c26ef758c07488e10f806191e12b50c85633dd63479ed01cba4",
-      "pdfHash": "b7d672f6b9b21e81cda9d21374991395c6b8674aec49c9998c8aead220abe436",
+      "inputHash": "bda07f71c2a0222af9c1cd9b4b575f5c64028ab7ec9592064c3f1b97552e33fd",
+      "pdfHash": "ac8f2f587af76edcbd92bc550ac99a959d727a7f761c100639cd65bf3603930e",
       "renderer": {
-        "browser": "153.0.8010.12",
+        "browser": "159.0.8154.113",
         "platform": "darwin",
         "arch": "arm64",
-        "node": "v24.20.0",
-        "channel": "chromium"
+        "node": "v24.22.3",
+        "channel": "chrome"
       }
     },
     "/downloads/blog/implementation-planning-vs-developing.en-US.pdf": {
       "source": "content/blog/en-US/implementation-planning-vs-developing.md",
       "pdfUrl": "/downloads/blog/implementation-planning-vs-developing.en-US.pdf",
-      "inputHash": "b48a0583503a67c671aacce5793643676b654996122c3b413294cc01acfdcbe8",
-      "pdfHash": "1b0cf0020c3778ceb9e24cfc62ca0e9ff074f8f1471fe6b2841e0b1505728ec9",
+      "inputHash": "5583c38e38d4d37e4cc22237e0dd66020ed4a539f6b0addfc03e5ea6887c5fc4",
+      "pdfHash": "fab0c7b14ad2667e40c8dbe1ced14c235ea31b01c6f1579067c7b5f9e6956254",
       "renderer": {
-        "browser": "153.0.8010.12",
+        "browser": "159.0.8154.113",
         "platform": "darwin",
         "arch": "arm64",
-        "node": "v24.20.0",
-        "channel": "chromium"
+        "node": "v24.22.3",
+        "channel": "chrome"
       }
     },
     "/downloads/blog/python-bytecode-at-build-time.en-US.pdf": {
       "source": "content/blog/en-US/python-bytecode-at-build-time.md",
       "pdfUrl": "/downloads/blog/python-bytecode-at-build-time.en-US.pdf",
-      "inputHash": "8fa76c915ded79f73d929e07d4b57d09963b60a07e09156062d563c341ec7152",
+      "inputHash": "0f18daac91c15c509274e3fb73c645f1cb0d7d9d976f146ff4201ec2b2f65aa5",
       "pdfHash": "8f78fc58b52c2b3a7fd7ee9b6845386e003b2b588947f60fa4d4d29979c34e4a",
       "renderer": {
-        "browser": "157.0.8103.79",
+        "browser": "159.0.8154.113",
         "platform": "darwin",
         "arch": "arm64",
-        "node": "v24.22.1",
+        "node": "v24.22.3",
         "channel": "chrome"
       }
     },
     "/downloads/blog/python-bytecode-at-build-time.es-ES.pdf": {
       "source": "content/blog/es-ES/python-bytecode-at-build-time.md",
       "pdfUrl": "/downloads/blog/python-bytecode-at-build-time.es-ES.pdf",
-      "inputHash": "9f92529f940e398e6f22c148536b4b46a54f4c8bdf79b1d34579341046d7644b",
+      "inputHash": "79f3b75517b4aefdef2b8c837ab094542f07b365287121e5ea6e2e6156db6359",
       "pdfHash": "198b9b540ba0be4e0e310748264b12aaf575602d8c2e30dd3871bc1a66c2fb71",
       "renderer": {
-        "browser": "157.0.8103.79",
+        "browser": "159.0.8154.113",
         "platform": "darwin",
         "arch": "arm64",
-        "node": "v24.22.1",
+        "node": "v24.22.3",
         "channel": "chrome"
       }
     },
     "/downloads/blog/python-bytecode-at-build-time.pt-BR.pdf": {
       "source": "content/blog/pt-BR/python-bytecode-at-build-time.md",
       "pdfUrl": "/downloads/blog/python-bytecode-at-build-time.pt-BR.pdf",
-      "inputHash": "acd6a7dbaa3a3b9fd3e06a88ac890c97651c184fab03f0e90bfeccbc79ff998d",
+      "inputHash": "a3154ea93cf365e98ccfc9de84531cdb8e91d6c94741fc61cf900eb13b37ed61",
       "pdfHash": "e171430f7a805620a58e168a67d2d0494035e1a85b45c006434040820c8aac51",
       "renderer": {
-        "browser": "157.0.8103.79",
+        "browser": "159.0.8154.113",
         "platform": "darwin",
         "arch": "arm64",
-        "node": "v24.22.1",
+        "node": "v24.22.3",
         "channel": "chrome"
       }
     }
