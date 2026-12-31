@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "unix:1780164331",
+  "generated_at": "unix:1798722354",
   "config_path": "devimg.seo.toml",
   "config_hash": "blake3:e71267854e94a078dfc92765c191a4da5949e7d21690d01c7466652aaf46820d",
   "outputs": [
@@ -22,19 +22,19 @@
     },
     {
       "source_path": "public/seo/og-default-1200x630.png",
-      "source_hash": "blake3:1cf3963b406cecf0ef38572cc52e9100f7001ca1f6c9998e4cf40230043f2c6b",
+      "source_hash": "blake3:01701653347d51fdd57963ca3382635bfa954eda01c279ab9001a59ec75b8547",
       "source_width": 1200,
       "source_height": 630,
-      "source_bytes": 782538,
-      "output_path": "public/images/generated/seo/og-default-1200x630.seo-open-graph.1200.b07f17a1415e.jpeg",
+      "source_bytes": 796145,
+      "output_path": "public/images/generated/seo/og-default-1200x630.seo-open-graph.1200.7e6656efcc54.jpeg",
       "preset": "seo-open-graph",
       "fit": "cover",
       "width": 1200,
       "height": 630,
       "format": "jpeg",
-      "bytes": 103152,
-      "hash": "blake3:b07f17a1415e8a6b46085a32911e1d3bbd41f9cf6aa9f944994cadda1bab7fc5",
-      "operation_hash": "blake3:ff9946c6f6a99f680942642e77961583412ab507020646ab5cfdc41578db4d61"
+      "bytes": 99944,
+      "hash": "blake3:7e6656efcc540b7534e31ec752da9fba32a332a59bf2edcb84909dbf6f1ef484",
+      "operation_hash": "blake3:a75ef9fde3a2fc2005456a09c5831c5bca8f8e9b4fed24803a4c0ff6dbeacb4a"
     },
     {
       "source_path": "public/seo/og-experience-1200x630.png",
@@ -54,19 +54,19 @@
     },
     {
       "source_path": "public/seo/og-home-1200x630.png",
-      "source_hash": "blake3:d3dee3bc6fee2888e7edd4e90ef18e8d583d86f15279b6d310c9c7f93da0667a",
+      "source_hash": "blake3:fb459bdc3730432cc2ef6aacec3a9a37fab3a4f1612884fddd5cd80fe3bb483d",
       "source_width": 1200,
       "source_height": 630,
-      "source_bytes": 808218,
-      "output_path": "public/images/generated/seo/og-home-1200x630.seo-open-graph.1200.94d00a177794.jpeg",
+      "source_bytes": 739885,
+      "output_path": "public/images/generated/seo/og-home-1200x630.seo-open-graph.1200.1ad44954c79f.jpeg",
       "preset": "seo-open-graph",
       "fit": "cover",
       "width": 1200,
       "height": 630,
       "format": "jpeg",
-      "bytes": 99348,
-      "hash": "blake3:94d00a1777941f34bdcf08e2f898d0f5a7993b38d4bdf6477e8318200490804a",
-      "operation_hash": "blake3:514471c8d6215237e5f88485e066bff444d2e8f73c47bbbce166f7e4ae7eceb0"
+      "bytes": 94966,
+      "hash": "blake3:1ad44954c79f40734d86bac09f7dea0e75180e8c944bb0233f74a299b022ad97",
+      "operation_hash": "blake3:6d50aa667e93a5c35e816ab09183654622d64538b3585a525971fedddd59de72"
     },
     {
       "source_path": "public/seo/og-projects-1200x630.png",
@@ -102,7 +102,7 @@
     }
   ],
   "totals": {
-    "source_bytes": 4769886,
-    "output_bytes": 585455
+    "source_bytes": 4715160,
+    "output_bytes": 577865
   }
 }
