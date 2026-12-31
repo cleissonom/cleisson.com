@@ -53,9 +53,9 @@ const recommendationTranslations: RecommendationTranslationsById = {
 
 export const ptBRDictionary: LocaleDictionary = {
   site: {
-    shortTitle: "Desenvolvedor de Software Sênior",
+    shortTitle: "Engenheiro de Software Líder",
     headline:
-      "Desenvolvedor de Software Sênior | Especialista em Node.js, Python e AWS | Sistemas Escaláveis | Kubernetes | Design de Sistemas | Construindo Produtos com IA"
+      "Engenheiro de Software Líder | Sistemas Distribuídos, Engenharia de Plataforma e IA | Python, AWS, Kubernetes e TypeScript"
   },
   ui: {
     nav: {
@@ -108,21 +108,21 @@ export const ptBRDictionary: LocaleDictionary = {
   },
   content: {
     about: [
-      "Desenvolvedor de Software Sênior especializado em desenvolvimento backend, infraestrutura em nuvem e sistemas escaláveis.",
-      "Atuo no design e desenvolvimento de software em produção usando Node.js, Python, AWS, Kubernetes e tecnologias modernas cloud-native.",
-      "Tenho experiência em arquitetura e evolução de sistemas backend escaláveis, desenvolvimento e operação de infraestrutura em nuvem, criação de APIs e sistemas distribuídos, atuação em startups e ambientes internacionais, além de contribuir ativamente para decisões técnicas e arquitetura.",
-      "Sou apaixonado por design de sistemas, performance e software confiável. Fora do trabalho, gosto de explorar novas tecnologias e desenvolver projetos pessoais."
+      "Engenheiro de Software Líder especializado em sistemas backend, arquiteturas distribuídas, infraestrutura em nuvem e confiabilidade de plataforma.",
+      "Atuo no design e na operação de software em produção usando Python, TypeScript, AWS, Kubernetes, OpenTelemetry e arquiteturas cloud-native orientadas a eventos.",
+      "Minha experiência inclui liderança técnica e entrega em uma plataforma de mais de 45 microsserviços no AWS EKS, criação de serviços core do zero, iniciativas de observabilidade e resiliência em toda a frota e entrega de produtos com IA em startups e ambientes remotos internacionais.",
+      "Sou apaixonado por design de sistemas, performance e padrões sustentáveis de engenharia. Fora do trabalho, desenvolvo ferramentas open-source em Rust e TypeScript e contribuo com projetos de código aberto."
     ],
     focusAreas: [
-      "Desenvolvimento de Software",
+      "Backend e Sistemas Distribuídos",
       "Infraestrutura em Nuvem",
-      "Sistemas Distribuídos",
+      "Engenharia de Plataforma",
+      "Observabilidade e Confiabilidade",
       "Design de Sistemas",
-      "Escalabilidade e Performance",
       "AWS",
       "Kubernetes",
-      "Node.js",
       "Python",
+      "TypeScript",
       "Produtos com IA"
     ],
     experienceTimeline: [
@@ -132,18 +132,27 @@ export const ptBRDictionary: LocaleDictionary = {
         location: "Estados Unidos - Remoto",
         roles: [
           {
-            title: "Desenvolvedor de Software Sênior - Projeto Encore",
-            period: "jul. 2024 - atual",
+            title: "Engenheiro de Software Líder - Projeto Encore",
+            period: "jun. 2026 - atual",
             bullets: [
-              "Migrei um monólito Django para microsserviços usando Kubernetes (EKS) e Python, melhorando escalabilidade e confiabilidade dos deploys.",
-              "Desenhei serviços cloud-native aproveitando AWS (RDS, Bedrock, SSM, SQS, EventBridge, EKS).",
-              "Migrei a infraestrutura de Terraform e Helm para AWS CDK, padronizando infraestrutura como código.",
-              "Construí e mantive pipelines de CI/CD com Octopus Deploy, manifests do Kubernetes e automações em shell.",
-              "Arquitetei sistemas orientados a eventos usando SQS e SNS, workers em background e Redis para cache e processamento distribuído.",
-              "Desenvolvi recursos com IA, incluindo transcrição de áudio, destaque de conteúdo e transformação de dados.",
-              "Integrei provedores de LLM como OpenAI, Perplexity e Anthropic (via Bedrock) para análise, sumarização e automação.",
-              "Desenhei arquiteturas escaláveis, defini limites de serviços e liderei o planejamento de implementação.",
-              "Colaborei em funcionalidades focadas no usuário, garantindo performance, conformidade e confiabilidade em ambientes de produção."
+              "Lidero a arquitetura técnica, o design de serviços e a entrega em produção de uma plataforma com mais de 45 microsserviços no AWS EKS, revisando mais de 1.100 pull requests de colegas em 2026 e coordenando releases multi-serviço.",
+              "Escrevi padrões centrais do Microservices Engineering Handbook e da documentação no Backstage/TechDocs, formalizando fronteiras de domínio, outboxes transacionais de eventos e isolamento independente entre workers e APIs.",
+              "Liderei iniciativas de observabilidade e resiliência em Kubernetes em toda a frota: correlação de logs e traces com OpenTelemetry, regras RED em Prometheus e Grafana, métricas CloudWatch via YACE (ALB, NLB, RDS Proxy), PodDisruptionBudgets, TopologySpreadConstraints, hooks preStop de encerramento gracioso e EKS NetworkPolicies.",
+              "Padronizei higiene de I/O de saída, AWS SDK e timeouts de PostgreSQL/RDS Proxy em toda a frota e implementei um verificador AST customizado no CI compartilhado para barrar regressões automaticamente.",
+              "Reduzi a latência de cold start de contêineres Python em ~3x em 13 workloads (startup mediano de API de 4,37s para 1,59s) por meio da adoção de uv na frota e pré-compilação de bytecode no build Docker.",
+              "Projetei e construí do zero capacidades duráveis de plataforma, incluindo um serviço de entrega de e-mail com transactional outbox, um registro de contratos em Git e control plane de entrega de arquivos SFTP/S3, um gateway SSE apoiado por MemoryDB e um assistente MCP de diagnóstico para Kubernetes (kagent, AWS Bedrock, EKS Pod Identity)."
+            ]
+          },
+          {
+            title: "Engenheiro de Software Sênior - Projeto Encore",
+            period: "jul. 2024 - jun. 2026",
+            bullets: [
+              "Liderei a migração de um monólito Django para microsserviços Python no AWS EKS, definindo fronteiras de serviços, planos de rollout e ownership operacional.",
+              "Projetei e construí mais de 10 serviços em produção e ferramentas internas do zero, incluindo busca e indexação full-text de transcrições com OpenSearch, entrega de eventos em tempo real via WebSockets (Quart e Redis Streams), control plane de ciclo de vida de segredos (PostgreSQL e AWS Secrets Manager) e pipelines de distribuição de conteúdo de alto volume.",
+              "Arquitetei pipelines orientados a eventos com AWS SQS, SNS, EventBridge, workers escalados com KEDA, RDS Proxy e Redis/MemoryDB para processamento distribuído e cache.",
+              "Migrei a infraestrutura de Terraform e Helm para AWS CDK (TypeScript) e construí pipelines de CI/CD com GitHub Actions, Octopus Deploy, manifests Kubernetes e SonarQube Quality Gates.",
+              "Construí pipelines de IA e processamento de mídia em produção — processamento de áudio, transcrição (Deepgram, AssemblyAI), tradução, sumarização de tópicos, destaques e chat sobre documentos — integrando Anthropic (via AWS Bedrock), OpenAI e Perplexity com budgets de tokens por prompt e monitoramento de custos.",
+              "Contribuí no gateway GraphQL (Graphene), fluxos de SAML SSO e expiração de sessão por inatividade, aplicações web em React/TypeScript e documentação pública de integração (Docusaurus)."
             ]
           },
           {
@@ -223,22 +232,22 @@ export const ptBRDictionary: LocaleDictionary = {
       contributionsLink:
         "Minhas contribuições para projetos de código aberto do Node.js, do Zed, do Django, do pytest, da AWS e da Netflix",
       keywords: [
-        "Desenvolvimento de Software",
+        "Backend e Sistemas Distribuídos",
         "Infraestrutura em Nuvem",
-        "Sistemas Distribuídos",
+        "Engenharia de Plataforma",
+        "Observabilidade e Confiabilidade",
         "Design de Sistemas",
-        "Escalabilidade e Performance",
         "AWS",
         "Kubernetes",
-        "Node.js",
         "Python",
+        "TypeScript",
         "Produtos com IA"
       ]
     },
     about: {
       metadataTitle: "Sobre Cleisson de Oliveira Moura",
       metadataDescription:
-        "Perfil profissional de Cleisson de Oliveira Moura, engenheiro de software sênior focado em sistemas backend, infraestrutura em nuvem e produtos escaláveis.",
+        "Perfil profissional de Cleisson de Oliveira Moura, engenheiro de software líder focado em sistemas distribuídos, infraestrutura em nuvem, Kubernetes e produtos com IA.",
       lead: "Trajetória, foco técnico e links profissionais verificados de Cleisson de Oliveira Moura.",
       profileHeading: "Perfil profissional",
       focusHeading: "Áreas de especialidade",
@@ -247,13 +256,13 @@ export const ptBRDictionary: LocaleDictionary = {
     contact: {
       metadataTitle: "Contato com Cleisson de Oliveira Moura",
       metadataDescription:
-        "Como entrar em contato com Cleisson de Oliveira Moura sobre oportunidades de engenharia de software sênior, colaboração técnica e assuntos profissionais.",
-      lead: "Use esta página para uma conversa profissional direta sobre engenharia de software sênior, colaboração ou o conteúdo publicado neste site.",
+        "Como entrar em contato com Cleisson de Oliveira Moura sobre oportunidades de liderança técnica e engenharia de software sênior, colaboração técnica e assuntos profissionais.",
+      lead: "Use esta página para uma conversa profissional direta sobre liderança técnica, engenharia de software sênior, colaboração ou o conteúdo publicado neste site.",
       sections: [
         {
           heading: "Quando entrar em contato",
           paragraphs: [
-            "As conversas mais adequadas são sobre posições de engenharia backend ou full-stack sênior, infraestrutura em nuvem, sistemas distribuídos, design de sistemas, ferramentas para desenvolvedores e produtos com IA. Recrutadores, lideranças de engenharia, fundadores e outros profissionais de software podem escrever quando houver uma vaga, projeto, questão técnica ou colaboração concreta para discutir.",
+            "As conversas mais adequadas são sobre posições de liderança técnica, staff ou sênior em engenharia backend e plataforma, infraestrutura em nuvem, sistemas distribuídos, observabilidade, ferramentas para desenvolvedores e produtos com IA. Recrutadores, lideranças de engenharia, fundadores e outros profissionais de software podem escrever quando houver uma vaga, projeto, questão técnica ou colaboração concreta para discutir.",
             "Antes de entrar em contato, consulte a página de experiência para o histórico profissional, a página de projetos para trabalhos públicos de engenharia, o blog para textos técnicos e o currículo localizado para um registro profissional conciso. Essas páginas são a fonte de referência para as informações deste portfólio."
           ]
         },
@@ -360,7 +369,7 @@ export const ptBRDictionary: LocaleDictionary = {
     experience: {
       metadataTitle: "Experiência",
       metadataDescription:
-        "Experiência de engenharia de software com Node.js, Python, AWS, Kubernetes, microsserviços, produtos com IA e infraestrutura em nuvem.",
+        "Experiência como engenheiro de software líder com Python, TypeScript, AWS, Kubernetes, sistemas distribuídos, observabilidade, produtos com IA e infraestrutura em nuvem.",
       lead: "Uma visão detalhada dos times, sistemas e resultados por trás do meu trabalho em engenharia de software.",
       overviewHeading: "Perfil profissional",
       currentRoleLabel: "Função atual",
@@ -561,7 +570,7 @@ export const ptBRDictionary: LocaleDictionary = {
       metadataDescription:
         "Visão geral do currículo com download direto em PDF e links de contato.",
       summary:
-        "Desenvolvedor de Software Sênior focado em sistemas backend, infraestrutura em nuvem e entrega de produtos escaláveis."
+        "Engenheiro de Software Líder focado em sistemas distribuídos, infraestrutura em nuvem, Kubernetes, observabilidade e entrega de produtos com IA."
     },
     notFound: {
       metadataTitle: "404",

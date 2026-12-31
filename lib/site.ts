@@ -3,9 +3,9 @@ import type { Locale } from "@/lib/i18n"
 export const SITE_URL = "https://www.cleisson.com"
 export const SITE_DOMAIN = "www.cleisson.com"
 export const SITE_NAME = "Cleisson de Oliveira Moura"
-export const SITE_SHORT_TITLE = "Senior Software Engineer"
+export const SITE_SHORT_TITLE = "Lead Software Engineer"
 export const SITE_HEADLINE =
-  "Senior Software Engineer | Node.js, Python & AWS Specialist | Scalable Systems | Kubernetes | System Design | Building AI-Powered Products"
+  "Lead Software Engineer | Distributed Systems, Platform Engineering & AI | Python, AWS, Kubernetes & TypeScript"
 export const MCP_ENDPOINT_PATH = "/api/mcp"
 export const MCP_ENDPOINT_URL = `${SITE_URL}${MCP_ENDPOINT_PATH}`
 export const MCP_SERVER_NAME = "cleisson-professional-evidence"

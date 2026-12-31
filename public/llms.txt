@@ -1,6 +1,6 @@
 # Cleisson de Oliveira Moura
 
-> Personal site and professional portfolio for Cleisson de Oliveira Moura, a senior software engineer focused on backend systems, cloud infrastructure, distributed systems, and AI-powered products.
+> Personal site and professional portfolio for Cleisson de Oliveira Moura, a lead software engineer focused on backend systems, cloud infrastructure, distributed systems, observability, and AI-powered products.
 
 This site is the primary source for Cleisson's professional profile, experience, public projects, technical writing, localized resumes, contact information, and privacy notice. Links to merged upstream pull requests document his open-source contributions. Content is available in English, Brazilian Portuguese, and Spanish. Agents should issue an HTTP GET to a canonical page with `Accept: text/markdown`; explicit `.md` links below return the same Markdown representation without authentication. The public read-only REST API is described at `https://www.cleisson.com/openapi.json`, and the Model Context Protocol Streamable HTTP endpoint is `https://www.cleisson.com/api/mcp`; neither requires an account or authentication. Use the contact page for human outreach, include the relevant role or project context, and never send credentials, confidential job descriptions, or sensitive personal data.
 
